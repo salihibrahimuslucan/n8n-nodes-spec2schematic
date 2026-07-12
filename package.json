@@ -1,0 +1,61 @@
+{
+  "name": "n8n-nodes-spec2schematic",
+  "version": "0.1.0",
+  "description": "n8n community node that turns a text netlist/spec into a schematic (SVG + lint findings) or a DXF drawing, via the hosted spec2schematic service.",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "spec2schematic",
+    "schematic",
+    "netlist",
+    "dxf",
+    "svg",
+    "eda",
+    "cad",
+    "electrical"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/salihibrahimuslucan/n8n-nodes-spec2schematic",
+  "author": {
+    "name": "Salih Ibrahim Uslucan"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/salihibrahimuslucan/n8n-nodes-spec2schematic.git"
+  },
+  "engines": {
+    "node": ">=18.10"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier nodes --write",
+    "lint": "eslint nodes package.json",
+    "lintfix": "eslint nodes package.json --fix",
+    "smoke": "node test/smoke.js",
+    "prepublishOnly": "npm run build && eslint -c .eslintrc.prepublish.js nodes package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "nodes": [
+      "dist/nodes/Spec2schematic/Spec2schematic.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@typescript-eslint/parser": "~7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "gulp": "^5.0.0",
+    "n8n-workflow": "*",
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
